@@ -1,0 +1,664 @@
+TAP version 13
+# Subtest: IST midnight and seven-day issuance cohorts
+ok 1 - IST midnight and seven-day issuance cohorts
+  ---
+  duration_ms: 1.734933
+  type: 'test'
+  ...
+# Subtest: timing averages exclude legacy, invalid and future timestamps
+ok 2 - timing averages exclude legacy, invalid and future timestamps
+  ---
+  duration_ms: 0.332087
+  type: 'test'
+  ...
+# Subtest: empty samples show null, and compaction flags incomplete detail
+ok 3 - empty samples show null, and compaction flags incomplete detail
+  ---
+  duration_ms: 0.432153
+  type: 'test'
+  ...
+# Subtest: test billing defaults off; live keys rejected
+ok 4 - test billing defaults off; live keys rejected
+  ---
+  duration_ms: 1.123628
+  type: 'test'
+  ...
+# Subtest: server controlled price and unique references
+ok 5 - server controlled price and unique references
+  ---
+  duration_ms: 2.594434
+  type: 'test'
+  ...
+# Subtest: link creation disables partial payments and notifications
+ok 6 - link creation disables partial payments and notifications
+  ---
+  duration_ms: 19.824896
+  type: 'test'
+  ...
+# Subtest: foreign link URL and incorrect amount rejected
+ok 7 - foreign link URL and incorrect amount rejected
+  ---
+  duration_ms: 1.207891
+  type: 'test'
+  ...
+# Subtest: unpaid or partial link never verifies
+ok 8 - unpaid or partial link never verifies
+  ---
+  duration_ms: 1.171137
+  type: 'test'
+  ...
+# Subtest: fully captured payment independently verified
+ok 9 - fully captured payment independently verified
+  ---
+  duration_ms: 0.700517
+  type: 'test'
+  ...
+# Subtest: mismatched reference, payment, currency, order or refund denied
+ok 10 - mismatched reference, payment, currency, order or refund denied
+  ---
+  duration_ms: 5.384904
+  type: 'test'
+  ...
+# Subtest: ledger deduplicates same payment and refuses cross-business reuse
+ok 11 - ledger deduplicates same payment and refuses cross-business reuse
+  ---
+  duration_ms: 1.143205
+  type: 'test'
+  ...
+# Subtest: no provider call when intent tampered
+ok 12 - no provider call when intent tampered
+  ---
+  duration_ms: 0.653348
+  type: 'test'
+  ...
+# Subtest: Access login HTML cannot be interpreted as a successful API response
+ok 13 - Access login HTML cannot be interpreted as a successful API response
+  ---
+  duration_ms: 37.101475
+  type: 'test'
+  ...
+# Subtest: redirected JSON response rejected and network failure is explicit
+ok 14 - redirected JSON response rejected and network failure is explicit
+  ---
+  duration_ms: 2.493665
+  type: 'test'
+  ...
+# Subtest: API distinguishes unauthorized, conflict, invalid JSON and server outage
+ok 15 - API distinguishes unauthorized, conflict, invalid JSON and server outage
+  ---
+  duration_ms: 6.229673
+  type: 'test'
+  ...
+# Subtest: valid JSON works, malformed response shapes are rejected
+ok 16 - valid JSON works, malformed response shapes are rejected
+  ---
+  duration_ms: 6.54789
+  type: 'test'
+  ...
+# Subtest: connection loss disables readiness and hides turn notifications
+ok 17 - connection loss disables readiness and hides turn notifications
+  ---
+  duration_ms: 1.499829
+  type: 'test'
+  ...
+# Subtest: all customer translation entries have Hindi and Marathi; fallback English
+ok 18 - all customer translation entries have Hindi and Marathi; fallback English
+  ---
+  duration_ms: 5.133616
+  type: 'test'
+  ...
+# Subtest: every static customer translation marker references a known entry
+ok 19 - every static customer translation marker references a known entry
+  ---
+  duration_ms: 0.561403
+  type: 'test'
+  ...
+# Subtest: customer business card empty state translates rather than showing template syntax
+ok 20 - customer business card empty state translates rather than showing template syntax
+  ---
+  duration_ms: 1.807369
+  type: 'test'
+  ...
+# Subtest: PWA assets follow both pilot and admin configuration gates
+ok 21 - PWA assets follow both pilot and admin configuration gates
+  ---
+  duration_ms: 25.676015
+  type: 'test'
+  ...
+# Subtest: manifest and assets are same-origin, correctly typed and never cached
+ok 22 - manifest and assets are same-origin, correctly typed and never cached
+  ---
+  duration_ms: 2.813996
+  type: 'test'
+  ...
+# Subtest: service worker never intercepts mutations or API subresource reads
+ok 23 - service worker never intercepts mutations or API subresource reads
+  ---
+  duration_ms: 2.097125
+  type: 'test'
+  ...
+# Subtest: offline navigation displays explicit unavailable state; online HTTP errors are preserved
+ok 24 - offline navigation displays explicit unavailable state; online HTTP errors are preserved
+  ---
+  duration_ms: 3.22614
+  type: 'test'
+  ...
+# Subtest: device notification requires opt-in, confirmed alert and deduplicates identical state
+ok 25 - device notification requires opt-in, confirmed alert and deduplicates identical state
+  ---
+  duration_ms: 3.107135
+  type: 'test'
+  ...
+# Subtest: CSV neutralizes spreadsheet formulas and quotes, excludes private fields
+ok 26 - CSV neutralizes spreadsheet formulas and quotes, excludes private fields
+  ---
+  duration_ms: 1.727683
+  type: 'test'
+  ...
+# Subtest: CSV retains unicode and supports empty reports
+ok 27 - CSV retains unicode and supports empty reports
+  ---
+  duration_ms: 0.434647
+  type: 'test'
+  ...
+# Subtest: all inline script blocks parse as JavaScript
+ok 28 - all inline script blocks parse as JavaScript
+  ---
+  duration_ms: 2.682453
+  type: 'test'
+  ...
+# Subtest: CSV exports quoted terms and leaves legacy quote fields blank
+ok 29 - CSV exports quoted terms and leaves legacy quote fields blank
+  ---
+  duration_ms: 0.163069
+  type: 'test'
+  ...
+# Subtest: catalog updates keep unchanged selection but clear changed or removed service terms
+ok 30 - catalog updates keep unchanged selection but clear changed or removed service terms
+  ---
+  duration_ms: 1.257574
+  type: 'test'
+  ...
+# (node:2085) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 500 anonymous reads through Worker router use no sessions or throttle rows
+ok 31 - 500 anonymous reads through Worker router use no sessions or throttle rows
+  ---
+  duration_ms: 304.942541
+  type: 'test'
+  ...
+# Subtest: explicit guest session is idempotent and protected against cross-origin requests
+ok 32 - explicit guest session is idempotent and protected against cross-origin requests
+  ---
+  duration_ms: 10.323786
+  type: 'test'
+  ...
+# Subtest: guest pool saturation does not prevent anonymous reads or admin login
+ok 33 - guest pool saturation does not prevent anonymous reads or admin login
+  ---
+  duration_ms: 8.183928
+  type: 'test'
+  ...
+# Subtest: legacy guest sessions still work and anonymous booking cannot bypass session preflight
+ok 34 - legacy guest sessions still work and anonymous booking cannot bypass session preflight
+  ---
+  duration_ms: 4.23604
+  type: 'test'
+  ...
+# (node:2102) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: disabled deployment fails closed
+ok 35 - disabled deployment fails closed
+  ---
+  duration_ms: 23.94808
+  type: 'test'
+  ...
+# Subtest: anonymous browse and no sample businesses
+ok 36 - anonymous browse and no sample businesses
+  ---
+  duration_ms: 24.167042
+  type: 'test'
+  ...
+# Subtest: registration validation and approval gate
+ok 37 - registration validation and approval gate
+  ---
+  duration_ms: 81.609799
+  type: 'test'
+  ...
+# Subtest: admin isolation and approval
+ok 38 - admin isolation and approval
+  ---
+  duration_ms: 7.544892
+  type: 'test'
+  ...
+# Subtest: second business isolation
+ok 39 - second business isolation
+  ---
+  duration_ms: 47.403369
+  type: 'test'
+  ...
+# Subtest: token privacy and global duplicate prevention
+ok 40 - token privacy and global duplicate prevention
+  ---
+  duration_ms: 7.677466
+  type: 'test'
+  ...
+# Subtest: cross-origin POST denied
+ok 41 - cross-origin POST denied
+  ---
+  duration_ms: 2.473696
+  type: 'test'
+  ...
+# Subtest: 20 concurrent distinct sessions and unique tokens
+ok 42 - 20 concurrent distinct sessions and unique tokens
+  ---
+  duration_ms: 46.818942
+  type: 'test'
+  ...
+# Subtest: stale owner revision rejected; call next synchronizes
+ok 43 - stale owner revision rejected; call next synchronizes
+  ---
+  duration_ms: 4.100993
+  type: 'test'
+  ...
+# Subtest: persistent data and sessions survive object reconstruction
+ok 44 - persistent data and sessions survive object reconstruction
+  ---
+  duration_ms: 1.919594
+  type: 'test'
+  ...
+# Subtest: suspension stops new bookings, owner can complete
+ok 45 - suspension stops new bookings, owner can complete
+  ---
+  duration_ms: 4.676156
+  type: 'test'
+  ...
+# Subtest: logout invalidates owner session
+ok 46 - logout invalidates owner session
+  ---
+  duration_ms: 1.525357
+  type: 'test'
+  ...
+# Subtest: counter configuration is owner-only and bounded
+ok 47 - counter configuration is owner-only and bounded
+  ---
+  duration_ms: 28.159075
+  type: 'test'
+  ...
+# Subtest: two counters independently call unique FIFO tokens
+ok 48 - two counters independently call unique FIFO tokens
+  ---
+  duration_ms: 14.165208
+  type: 'test'
+  ...
+# Subtest: occupied counter cannot be removed; completing one leaves other intact
+ok 49 - occupied counter cannot be removed; completing one leaves other intact
+  ---
+  duration_ms: 17.715233
+  type: 'test'
+  ...
+# Subtest: counter settings persist across reconstruction
+ok 50 - counter settings persist across reconstruction
+  ---
+  duration_ms: 1.265936
+  type: 'test'
+  ...
+# Subtest: staff management is owner-only, validates counter and never exposes password hash
+ok 51 - staff management is owner-only, validates counter and never exposes password hash
+  ---
+  duration_ms: 24.749966
+  type: 'test'
+  ...
+# Subtest: staff authentication separate from owner/admin, no private customer fields
+ok 52 - staff authentication separate from owner/admin, no private customer fields
+  ---
+  duration_ms: 48.20887
+  type: 'test'
+  ...
+# Subtest: staff cannot control other counters or settings; stale revisions rejected
+ok 53 - staff cannot control other counters or settings; stale revisions rejected
+  ---
+  duration_ms: 5.5656
+  type: 'test'
+  ...
+# Subtest: cross-business owner cannot revoke staff; disabling revokes all staff sessions
+ok 54 - cross-business owner cannot revoke staff; disabling revokes all staff sessions
+  ---
+  duration_ms: 74.409883
+  type: 'test'
+  ...
+# Subtest: suspended business cannot assign new waiting token
+ok 55 - suspended business cannot assign new waiting token
+  ---
+  duration_ms: 5.840112
+  type: 'test'
+  ...
+# Subtest: health verifies storage via binding and fails closed on missing or broken binding
+ok 56 - health verifies storage via binding and fails closed on missing or broken binding
+  ---
+  duration_ms: 1.209242
+  type: 'test'
+  ...
+# Subtest: admin password rotation invalidates existing session immediately
+ok 57 - admin password rotation invalidates existing session immediately
+  ---
+  duration_ms: 5.110753
+  type: 'test'
+  ...
+# Subtest: removing admin password revokes access
+ok 58 - removing admin password revokes access
+  ---
+  duration_ms: 3.082319
+  type: 'test'
+  ...
+# Subtest: legacy unbound admin session fails closed after upgrade
+ok 59 - legacy unbound admin session fails closed after upgrade
+  ---
+  duration_ms: 2.914263
+  type: 'test'
+  ...
+# Subtest: pilot flag alone cannot open website or API without valid admin configuration
+ok 60 - pilot flag alone cannot open website or API without valid admin configuration
+  ---
+  duration_ms: 0.826882
+  type: 'test'
+  ...
+# Subtest: valid admin configuration never overrides disabled pilot flag
+ok 61 - valid admin configuration never overrides disabled pilot flag
+  ---
+  duration_ms: 0.759613
+  type: 'test'
+  ...
+# Subtest: legacy full history remains readable with correct lifetime totals before compaction
+ok 62 - legacy full history remains readable with correct lifetime totals before compaction
+  ---
+  duration_ms: 33.908313
+  type: 'test'
+  ...
+# Subtest: 501st token succeeds with correct lifetime totals and original active token retained
+ok 63 - 501st token succeeds with correct lifetime totals and original active token retained
+  ---
+  duration_ms: 8.210157
+  type: 'test'
+  ...
+# Subtest: repeated compaction preserves completed, skipped and cancelled counts
+ok 64 - repeated compaction preserves completed, skipped and cancelled counts
+  ---
+  duration_ms: 16.103385
+  type: 'test'
+  ...
+# Subtest: archive totals are owner-only and public token timestamps are minimized
+ok 65 - archive totals are owner-only and public token timestamps are minimized
+  ---
+  duration_ms: 4.759548
+  type: 'test'
+  ...
+# Subtest: FIFO still calls earliest active token after compaction and records actual start time
+ok 66 - FIFO still calls earliest active token after compaction and records actual start time
+  ---
+  duration_ms: 8.987266
+  type: 'test'
+  ...
+# Subtest: failed bookings cannot compact history or advance sequence
+ok 67 - failed bookings cannot compact history or advance sequence
+  ---
+  duration_ms: 8.525159
+  type: 'test'
+  ...
+# Subtest: compacted totals and sequence survive reconstruction
+ok 68 - compacted totals and sequence survive reconstruction
+  ---
+  duration_ms: 13.639708
+  type: 'test'
+  ...
+# 100 local serialized mock-runtime requests: 626 ms including verification, not hosted latency
+# Subtest: 100 concurrent bookings hit capacity exactly with no duplicate numbers
+ok 69 - 100 concurrent bookings hit capacity exactly with no duplicate numbers
+  ---
+  duration_ms: 774.904475
+  type: 'test'
+  ...
+# 25 repeated concurrent local requests: 82 ms, one token issued
+# Subtest: 25 simultaneous joins from the same guest issue exactly one token after space opens
+ok 70 - 25 simultaneous joins from the same guest issue exactly one token after space opens
+  ---
+  duration_ms: 90.017558
+  type: 'test'
+  ...
+# Subtest: owner can configure multiple services; public catalog receives changes
+ok 71 - owner can configure multiple services; public catalog receives changes
+  ---
+  duration_ms: 67.179464
+  type: 'test'
+  ...
+# Subtest: service changes require owner, matching business and current revision
+ok 72 - service changes require owner, matching business and current revision
+  ---
+  duration_ms: 5.224671
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate, excessive and empty service lists are rejected without mutation
+ok 73 - invalid, duplicate, excessive and empty service lists are rejected without mutation
+  ---
+  duration_ms: 14.116299
+  type: 'test'
+  ...
+# Subtest: active service cannot be removed, renamed, repriced or given a new duration
+ok 74 - active service cannot be removed, renamed, repriced or given a new duration
+  ---
+  duration_ms: 9.939405
+  type: 'test'
+  ...
+# Subtest: service can be removed after its active token is cancelled; invalid future booking rejected
+ok 75 - service can be removed after its active token is cancelled; invalid future booking rejected
+  ---
+  duration_ms: 19.039459
+  type: 'test'
+  ...
+# Subtest: suspended owner cannot edit services
+ok 76 - suspended owner cannot edit services
+  ---
+  duration_ms: 5.325399
+  type: 'test'
+  ...
+# Subtest: stale displayed quote rejects booking without advancing sequence
+ok 77 - stale displayed quote rejects booking without advancing sequence
+  ---
+  duration_ms: 11.063914
+  type: 'test'
+  ...
+# Subtest: malformed quotes rejected and current quote persisted for personal and owner views
+ok 78 - malformed quotes rejected and current quote persisted for personal and owner views
+  ---
+  duration_ms: 13.704395
+  type: 'test'
+  ...
+# Subtest: historical quote remains unchanged after completion or cancellation and service edit
+ok 79 - historical quote remains unchanged after completion or cancellation and service edit
+  ---
+  duration_ms: 10.129683
+  type: 'test'
+  ...
+# Subtest: missing quote is rejected without mutation even when a service exists
+ok 80 - missing quote is rejected without mutation even when a service exists
+  ---
+  duration_ms: 73.795816
+  type: 'test'
+  ...
+# Subtest: owner password change requires authenticated owner and current password
+ok 81 - owner password change requires authenticated owner and current password
+  ---
+  duration_ms: 32.715733
+  type: 'test'
+  ...
+# Subtest: password change revokes all sessions for that owner, not other businesses or guest tokens
+ok 82 - password change revokes all sessions for that owner, not other businesses or guest tokens
+  ---
+  duration_ms: 79.762154
+  type: 'test'
+  ...
+# Subtest: old password denied and new password works after object reconstruction
+ok 83 - old password denied and new password works after object reconstruction
+  ---
+  duration_ms: 54.58386
+  type: 'test'
+  ...
+# Subtest: staff management setup and update permission boundaries
+ok 84 - staff management setup and update permission boundaries
+  ---
+  duration_ms: 143.323784
+  type: 'test'
+  ...
+# Subtest: staff update rejects wrong owner password, invalid counter, and password reuse
+ok 85 - staff update rejects wrong owner password, invalid counter, and password reuse
+  ---
+  duration_ms: 77.193884
+  type: 'test'
+  ...
+# Subtest: staff update reassigns counter and revokes every previous staff session
+ok 86 - staff update reassigns counter and revokes every previous staff session
+  ---
+  duration_ms: 136.947163
+  type: 'test'
+  ...
+# Subtest: disabled staff can be re-enabled with a new credential; suspension blocks update
+ok 87 - disabled staff can be re-enabled with a new credential; suspension blocks update
+  ---
+  duration_ms: 281.709977
+  type: 'test'
+  ...
+# Subtest: owner recovery code requires owner and correct password; stored only as digest
+ok 88 - owner recovery code requires owner and correct password; stored only as digest
+  ---
+  duration_ms: 182.20171
+  type: 'test'
+  ...
+# Subtest: regeneration invalidates old code; wrong username and code cannot reset
+ok 89 - regeneration invalidates old code; wrong username and code cannot reset
+  ---
+  duration_ms: 62.75983
+  type: 'test'
+  ...
+# Subtest: recovery consumes code and revokes all owner sessions; other users remain signed in
+ok 90 - recovery consumes code and revokes all owner sessions; other users remain signed in
+  ---
+  duration_ms: 114.765747
+  type: 'test'
+  ...
+# Subtest: ordinary password rotation revokes existing recovery code
+ok 91 - ordinary password rotation revokes existing recovery code
+  ---
+  duration_ms: 77.909883
+  type: 'test'
+  ...
+# Subtest: analytics are owner-only and do not expose other businesses
+ok 92 - analytics are owner-only and do not expose other businesses
+  ---
+  duration_ms: 8.637727
+  type: 'test'
+  ...
+# Subtest: plan requests owner-only, no self activation or cross-business changes
+ok 93 - plan requests owner-only, no self activation or cross-business changes
+  ---
+  duration_ms: 72.123964
+  type: 'test'
+  ...
+# Subtest: admin assigns plan, rejects stale revision, clears request and audit records action
+ok 94 - admin assigns plan, rejects stale revision, clears request and audit records action
+  ---
+  duration_ms: 14.94504
+  type: 'test'
+  ...
+# Subtest: starter enforces counter, service and enabled staff limits server-side
+ok 95 - starter enforces counter, service and enabled staff limits server-side
+  ---
+  duration_ms: 111.245941
+  type: 'test'
+  ...
+# Subtest: upgrade and downgrade preserve queues and reject incompatible configuration
+ok 96 - upgrade and downgrade preserve queues and reject incompatible configuration
+  ---
+  duration_ms: 37.403813
+  type: 'test'
+  ...
+# Subtest: manual plan term validation and owner cannot assign or extend term
+ok 97 - manual plan term validation and owner cannot assign or extend term
+  ---
+  duration_ms: 9.009201
+  type: 'test'
+  ...
+# Subtest: expired plan blocks new tokens and walk-ins but preserves existing queue and staff/owner actions
+ok 98 - expired plan blocks new tokens and walk-ins but preserves existing queue and staff/owner actions
+  ---
+  duration_ms: 26.314126
+  type: 'test'
+  ...
+# Subtest: expired renewal restarts term at present, restores joining, pilot removes expiration
+ok 99 - expired renewal restarts term at present, restores joining, pilot removes expiration
+  ---
+  duration_ms: 18.277231
+  type: 'test'
+  ...
+# Subtest: admin approval requires current revision and rejects stale operations without mutation
+ok 100 - admin approval requires current revision and rejects stale operations without mutation
+  ---
+  duration_ms: 11.630625
+  type: 'test'
+  ...
+# Subtest: repeated approval is idempotent and cannot reopen a manually paused queue
+ok 101 - repeated approval is idempotent and cannot reopen a manually paused queue
+  ---
+  duration_ms: 9.870364
+  type: 'test'
+  ...
+# Subtest: admin summary contains aggregate counts only and requires admin session
+ok 102 - admin summary contains aggregate counts only and requires admin session
+  ---
+  duration_ms: 8.727458
+  type: 'test'
+  ...
+# Subtest: no private token means no alerts
+ok 103 - no private token means no alerts
+  ---
+  duration_ms: 0.669291
+  type: 'test'
+  ...
+# Subtest: only one or zero waiting ahead triggers near turn
+ok 104 - only one or zero waiting ahead triggers near turn
+  ---
+  duration_ms: 0.139795
+  type: 'test'
+  ...
+# Subtest: serving notice includes correct assigned counter
+ok 105 - serving notice includes correct assigned counter
+  ---
+  duration_ms: 1.127173
+  type: 'test'
+  ...
+# Subtest: terminal states never notify
+ok 106 - terminal states never notify
+  ---
+  duration_ms: 0.137802
+  type: 'test'
+  ...
+# Subtest: suspended waiting queue does not promise imminent turn
+ok 107 - suspended waiting queue does not promise imminent turn
+  ---
+  duration_ms: 0.099476
+  type: 'test'
+  ...
+# Subtest: stable alert key on refresh; changes when called or assigned counter changes
+ok 108 - stable alert key on refresh; changes when called or assigned counter changes
+  ---
+  duration_ms: 0.180454
+  type: 'test'
+  ...
+1..108
+# tests 108
+# suites 0
+# pass 108
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3544.275578
