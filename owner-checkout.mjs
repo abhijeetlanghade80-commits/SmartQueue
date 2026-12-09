@@ -13,13 +13,22 @@ export function createOwnerCheckout(sql,env,fetcher=fetch){
   require(['starter','pro'].includes(plan),400,'Invalid test plan');
   require(expected===null||typeof expected==='string'&&/^sq_[a-f0-9]{32}$/.test(expected),400,'Checkout reference required');
   const current=status(business);require((current?.reference??null)===expected,409,'Checkout changed; refresh and retry');
-  let i;if(!current||current.state==='verified'){i=ledger.prepare(business,plan)}else{require(current.state==='prepared'&&current.plan===plan,409,'Existing test checkout must be resolved first');i=ledger.get(business,current.reference)}
+  let i;if(!current||['verified','closed'].includes(current.state)){i=ledger.prepare(business,plan)}else{require(current.state==='prepared'&&current.plan===plan,409,'Existing test checkout must be resolved first');i=ledger.get(business,current.reference)}
   require(i.expiresAt>Date.now(),409,'Test checkout expired; reconciliation required');
   const claimed=ledger.claim(business,i.reference);try{const link=await adapter.create(claimed);ledger.attach(business,i.reference,link)}catch{ledger.uncertain(business,i.reference);throw new CheckoutError(502,'Test link creation uncertain. Do not pay or retry; contact admin for reconciliation.')}
   return status(business);
  },async verify(business,ref){
   const i=status(business);require(i&&i.reference===ref,404,'Checkout not found');require(['linked','verified'].includes(i.state),409,'Checkout is not ready for verification');if(i.state==='verified')return i;
-  let proof;try{proof=await adapter.verify(ledger.get(business,ref));if(proof.status==='test-verified')ledger.verify(business,ref,proof)}catch{throw new CheckoutError(502,'Test payment verification unavailable; no plan activated.')}
+  let proof;try{proof=await adapter.verify(ledger.get(business,ref));if(proof.status==='test-verified')ledger.verify(business,ref,proof);else if(proof.status==='test-closed')ledger.close(business,ref,proof)}catch{throw new CheckoutError(502,'Test payment verification unavailable; no plan activated.')}
   return status(business);
+ },async reconcile(business,ref){
+  const current=status(business);require(current&&current.reference===ref,404,'Checkout not found');if(['verified','closed'].includes(current.state))return current;
+  try{
+   if(current.state==='prepared'){require(current.expiresAt<=Date.now(),409,'Checkout not expired');ledger.close(business,ref);return status(business)}
+   if(current.state==='uncertain'||(current.state==='creating'&&current.expiresAt<=Date.now())){const recovered=await adapter.recover(ledger.get(business,ref));if(!recovered)return status(business);ledger.attach(business,ref,recovered)}
+   const latestState=status(business);if(latestState.reference!==ref||latestState.state!=='linked')return latestState;
+   const proof=await adapter.verify(ledger.get(business,ref));if(proof.status==='test-verified')ledger.verify(business,ref,proof);else if(proof.status==='test-closed')ledger.close(business,ref,proof);
+   return status(business);
+  }catch(e){if(e instanceof CheckoutError)throw e;throw new CheckoutError(502,'Reconciliation unavailable. Existing checkout remains protected.')}
  }};
 }
