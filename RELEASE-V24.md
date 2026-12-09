@@ -1,0 +1,3 @@
+# V24 — Billing I/O isolation
+
+128/128 local tests passed (4 new concurrency tests using Node SQLite and a serialized gate mock). Billing requests are authorized and throttled under the queue lock; provider I/O runs outside it, with conditional ledger writes. Fresh state and authorization are checked before returning checkout details. An already admitted operation can complete after logout or suspension, but no private response or subscription activation follows. V20 remains deployed. Actual Cloudflare runtime acceptance, Razorpay test credentials and uncertain/expired payment reconciliation remain pending. Hosted CI not rerun after earlier failure. No real billing.
