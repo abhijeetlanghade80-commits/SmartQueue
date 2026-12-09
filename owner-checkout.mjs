@@ -9,7 +9,7 @@ export function createOwnerCheckout(sql,env,fetcher=fetch){
  const ledger=createTestLedger(sql),adapter=createRazorpayTestAdapter(env,fetcher);
  const latest=business=>Array.from(sql.exec('SELECT reference FROM sq_test_payment WHERE business=? ORDER BY rowid DESC LIMIT 1',business))[0]?.reference??null;
  const status=business=>{const ref=latest(business);if(!ref)return null;const i=ledger.get(business,ref);return {reference:i.reference,plan:i.plan,amount:i.amount,currency:i.currency,state:i.ledgerState,expiresAt:i.expiresAt,shortUrl:i.ledgerState==='linked'?i.shortUrl:null,mode:'test'}};
- return {status,async start(business,plan,expected){
+ return {status,subscription:business=>ledger.subscription(business),async start(business,plan,expected){
   require(['starter','pro'].includes(plan),400,'Invalid test plan');
   require(expected===null||typeof expected==='string'&&/^sq_[a-f0-9]{32}$/.test(expected),400,'Checkout reference required');
   const current=status(business);require((current?.reference??null)===expected,409,'Checkout changed; refresh and retry');
