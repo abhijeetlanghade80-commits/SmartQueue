@@ -20,4 +20,4 @@ jobs:
           node --check page.mjs
           node --input-type=module -e "import page from './page.mjs';import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';assert.equal(page,readFileSync('index.html','utf8'))"
       - name: Run imported regression tests (mock provider, no deployment)
-        run: node --test billing.test.mjs connectivity.test.mjs pwa.test.mjs
+        run: node --test billing.test.mjs billing-ledger.test.mjs connectivity.test.mjs pwa.test.mjs
