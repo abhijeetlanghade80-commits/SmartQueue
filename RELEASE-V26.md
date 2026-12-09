@@ -1,0 +1,5 @@
+# V26 — Sandbox subscriptions
+
+146/146 local tests passed, including 8 new subscription tests. The verified payment row and verification timestamp are updated atomically. The separate test-only entitlement is derived from those recorded events. Same-plan renewals carry forward remaining time; plan changes and expired renewals start a new 30-day term. No retroactive grant for older verified rows without a timestamp. Existing real business plan, queue limits, expiry and booking access are unchanged. Repeated verification cannot extend the term twice. Owner-only sandbox status is displayed when test billing is configured.
+
+V20 remains deployed; V26 is an undeployed candidate. Actual Razorpay testing, Cloudflare runtime acceptance, hosted CI, live refund/revocation policy, and actual paid entitlement activation remain pending. Renewal is after another verified test payment, not automatic recurring debits. Replay cost increases with payment history; validate at scale before live release. No live keys or real charges.
