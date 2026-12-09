@@ -1,0 +1,5 @@
+# V25 — Test payment reconciliation
+
+138/138 local tests pass; ten new reconciliation tests use mocked Razorpay responses and Node SQLite. Owner-authenticated reconciliation uses the provider reference lookup and independently fetches the recovered link. Missing or ambiguous results retain the outstanding intent. An unpaid link is closed only when its status is expired/cancelled, amount_paid is zero and the payment array is explicitly empty. Expired prepared intents that were never submitted can be closed locally. Closure is recorded separately, preserving provider IDs and history. Additive ledger migration tested against the V24 schema. Captured test payments are verified without granting subscription entitlements.
+
+V20 remains deployed. V25 is an undeployed candidate; actual Razorpay response compatibility, protected hosted acceptance, and hosted CI are pending. No live keys, real charges, automatic subscription activation or public launch. Uncertain intents for which no provider record is found require manual reconciliation; do not retry blindly. Reference: https://razorpay.com/docs/api/payments/payment-links/fetch-all-standard/
